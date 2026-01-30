@@ -1,0 +1,15 @@
+#pragma once
+#include "d3d11.h"
+
+inline HRESULT D3DCompileFromFile(
+    LPCWSTR pFileName,
+    const void* pDefines,
+    const void* pInclude,
+    LPCSTR pEntrypoint,
+    LPCSTR pTarget,
+    UINT Flags1,
+    UINT Flags2,
+    ID3DBlob** ppCode,
+    ID3DBlob** ppErrorMsgs) {
+    return S_OK;
+}

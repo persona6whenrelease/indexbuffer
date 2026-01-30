@@ -1,0 +1,7 @@
+#pragma once
+#include "../d3d11.h"
+
+inline void ImGui_ImplDX11_Init(ID3D11Device* device, ID3D11DeviceContext* device_context) {}
+inline void ImGui_ImplDX11_NewFrame() {}
+inline void ImGui_ImplDX11_RenderDrawData(void* draw_data) {}
+inline void ImGui_ImplDX11_Shutdown() {}

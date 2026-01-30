@@ -1,0 +1,36 @@
+#pragma once
+#include <cmath>
+
+// MSVC specific PI constant mock
+namespace std {
+    const float _Pi_val = 3.1415926535f;
+}
+
+namespace DirectX {
+    
+    struct XMVECTOR {
+        float x, y, z, w;
+    };
+
+    struct XMMATRIX {
+        union {
+            float r[4][4];
+            struct {
+                float _11, _12, _13, _14;
+                float _21, _22, _23, _24;
+                float _31, _32, _33, _34;
+                float _41, _42, _43, _44;
+            };
+        };
+
+        // Operator overloading for matrix multiplication
+        XMMATRIX operator*(const XMMATRIX& M) const {
+            return *this; 
+        }
+    };
+
+    inline XMMATRIX XMMatrixScaling(float ScaleX, float ScaleY, float ScaleZ) { return XMMATRIX(); }
+    inline XMMATRIX XMMatrixRotationRollPitchYaw(float Pitch, float Yaw, float Roll) { return XMMATRIX(); }
+    inline XMMATRIX XMMatrixTranslation(float OffsetX, float OffsetY, float OffsetZ) { return XMMATRIX(); }
+    inline XMMATRIX XMMatrixTranspose(XMMATRIX M) { return M; }
+}

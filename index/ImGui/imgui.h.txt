@@ -1,0 +1,21 @@
+#pragma once
+#include "../Windows.h"
+
+struct ImGuiIO {
+    // 필요한 멤버가 있다면 추가
+};
+
+namespace ImGui {
+    inline void CheckVersion() {}
+    inline void CreateContext() {}
+    inline ImGuiIO& GetIO() { static ImGuiIO io; return io; }
+    inline void NewFrame() {}
+    inline void Begin(const char* name, bool* p_open = nullptr, int flags = 0) {}
+    inline void Text(const char* fmt, ...) {}
+    inline void End() {}
+    inline void Render() {}
+    inline void* GetDrawData() { return nullptr; }
+    inline void DestroyContext() {}
+}
+
+#define IMGUI_CHECKVERSION() ImGui::CheckVersion()

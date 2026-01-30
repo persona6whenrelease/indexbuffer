@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.20)
+project(DirectXMockReview)
+
+set(CMAKE_CXX_STANDARD 17)
+
+# Mock 헤더 경로 추가
+include_directories(${CMAKE_SOURCE_DIR}/mock)
+
+# ImGui 경로 (Mock 내부에 위치시킨다고 가정)
+include_directories(${CMAKE_SOURCE_DIR}/mock/ImGui)
+
+# 소스 파일 목록
+set(SOURCES
+    main.cpp
+    # GameObject.cpp와 Renderer.cpp는 main.cpp 등에서 include 하고 있으므로 
+    # 별도 컴파일 단위로 추가하면 중복 정의 에러가 날 수 있음.
+    # 사용자가 include "Renderer.cpp" 방식을 사용했기 때문에 main.cpp만 빌드 타겟으로 잡음.
+)
+
+add_executable(DirectXMockReview ${SOURCES})
+
+# MSVC 호환성 매크로 정의 (필요시)
+add_definitions(-D_UNICODE -DUNICODE)
